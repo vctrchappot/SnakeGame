@@ -6,7 +6,6 @@ public static class Program
 {
     public static void Main(string[] args)
     {
-        var cells = new GameBoard();
-        ConsoleUI.PrintBoard(cells);
+        var board = new Board();
     }
 }
