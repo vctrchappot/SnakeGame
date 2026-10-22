@@ -1,7 +1,7 @@
 ﻿namespace Core;
 
-public enum BoardCell
+public enum CellType
 {
-    None,
+    Empty,
     Border,
 }
