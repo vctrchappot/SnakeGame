@@ -1,4 +1,6 @@
-﻿namespace Advanced.Snake;
+﻿using Core;
+
+namespace Advanced.Snake;
 
 public static class Program
 {
