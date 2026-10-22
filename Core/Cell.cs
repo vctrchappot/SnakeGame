@@ -1,6 +1,6 @@
 ﻿namespace Advanced.Snake;
 
-public class Board
+public class Cell
 {
     
 }
