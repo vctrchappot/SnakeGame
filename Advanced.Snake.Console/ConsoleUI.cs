@@ -19,7 +19,7 @@ public static class ConsoleUI
                     }
 
                     case CellType.Empty:
-                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.ForegroundColor = ConsoleColor.DarkGray;
                         break;
 
                     default:
