@@ -1,4 +1,4 @@
-﻿namespace Core;
+﻿namespace Advanced.Snake;
 
 public enum CellType
 {

@@ -1,6 +1,4 @@
-﻿using Core;
-
-namespace Advanced.Snake;
+﻿namespace Advanced.Snake;
 
 public static class ConsoleUI
 {
@@ -10,7 +8,7 @@ public static class ConsoleUI
         {
             for (var x = 0; x < board.Width; x++)
             {
-                switch (board.GetCurrentCell(x, y))
+                switch (board.GetCell(x, y))
                 {
                     case CellType.Border:
                     {

@@ -1,16 +1,17 @@
-﻿namespace Core;
+﻿namespace Advanced.Snake;
 
 public class GameBoard
 {
     public int Width { get; } = 16;
     public int Height { get; } = 16;
 
-    public readonly CellType[,] cells;
+    private readonly CellType[,] cells;
 
     public GameBoard()
     {
         cells = new CellType[Height, Width];
         InitializeCells();
+        SetBorder();
     }
 
     private void InitializeCells()
@@ -22,8 +23,6 @@ public class GameBoard
                 cells[row, col] = CellType.Empty;
             }
         }
-
-        SetBorder();
     }
 
     private void SetBorder()
@@ -45,7 +44,7 @@ public class GameBoard
         }
     }
 
-    public CellType GetCurrentCell(int x, int y)
+    public CellType GetCell(int x, int y)
     {
         return cells[y, x];
     }
