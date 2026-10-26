@@ -22,6 +22,8 @@ public class GameBoard
                 cells[row, col] = CellType.Empty;
             }
         }
+
+        SetBorder();
     }
 
     private void SetBorder()

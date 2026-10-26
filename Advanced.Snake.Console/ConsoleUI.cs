@@ -13,20 +13,21 @@ public static class ConsoleUI
                 switch (board.GetCurrentCell(x, y))
                 {
                     case CellType.Border:
+                    {
                         Console.ForegroundColor = ConsoleColor.Blue;
-                        Console.Write("■ ");
-                        Console.ResetColor();
                         break;
+                    }
 
                     case CellType.Empty:
                         Console.ForegroundColor = ConsoleColor.Black;
-                        Console.Write("■ ");
-                        Console.ResetColor();
                         break;
 
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
+
+                Console.Write("■ ");
+                Console.ResetColor();
             }
 
             Console.WriteLine();
