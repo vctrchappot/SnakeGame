@@ -1,4 +1,3 @@
 <Solution>
   <Project Path="Advanced.Snake.Console/Advanced.Snake.Console.csproj" />
-  <Project Path="Advanced.Snake.Core/Advanced.Snake.Core.csproj" />
 </Solution>

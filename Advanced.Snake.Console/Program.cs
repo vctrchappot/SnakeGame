@@ -1,11 +1,10 @@
-﻿using Core;
-
-namespace Advanced.Snake;
+﻿namespace Advanced.Snake;
 
 public static class Program
 {
     public static void Main(string[] args)
     {
-        var board = new Board();
+        var gameBoard = new GameBoard();
+        ConsoleUI.PrintBoard(gameBoard);
     }
 }

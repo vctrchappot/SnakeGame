@@ -1,0 +1,7 @@
+﻿namespace Advanced.Snake;
+
+public enum CellType
+{
+    Empty,
+    Border,
+}

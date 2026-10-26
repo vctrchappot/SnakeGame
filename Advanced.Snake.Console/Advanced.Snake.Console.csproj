@@ -6,7 +6,4 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Advanced.Snake</RootNamespace>
   </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Advanced.Snake.Core\Advanced.Snake.Core.csproj" />
-  </ItemGroup>
 </Project>
