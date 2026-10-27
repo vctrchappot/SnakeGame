@@ -13,6 +13,8 @@ public static class ConsoleUI
                     CellType.Empty => ConsoleColor.DarkGray,
                     CellType.Border => ConsoleColor.DarkGreen,
                     CellType.Snake => ConsoleColor.DarkBlue,
+
+                    _ => throw new ArgumentOutOfRangeException(),
                 };
 
                 Console.Write(" ■ ");

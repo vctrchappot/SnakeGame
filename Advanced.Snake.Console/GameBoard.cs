@@ -21,16 +21,27 @@ public class GameBoard
         SetBorder();
     }
 
+    private void InitializeCells()
+    {
+        for (var y = 0; y < Height; y++)
+        {
+            for (var x = 0; x < Width; x++)
+            {
+                cells[y, x] = CellType.Empty;
+            }
+        }
+    }
+
     private void InitializeSnake()
     {
-        var centerX = Width / 2;
         var centerY = Height / 2;
+        var centerX = Width / 2;
 
         snakeCells = new List<SnakePosition>
         {
-            new(centerY, centerX + 1),
-            new(centerY, centerX),
             new(centerY, centerX - 1),
+            new(centerY, centerX),
+            new(centerY, centerX + 1),
         };
 
         WriteSnake();
@@ -38,48 +49,32 @@ public class GameBoard
 
     private void WriteSnake()
     {
-        foreach (var positions in snakeCells)
+        foreach (var position in snakeCells)
         {
-            cells[positions.Y, positions.X] = CellType.Snake;
-        }
-    }
-
-    private void InitializeCells()
-    {
-        for (var height = 0; height < Height; height++)
-        {
-            for (var width = 0; width < Width; width++)
-            {
-                cells[height, width] = CellType.Empty;
-            }
+            cells[position.Y, position.X] = CellType.Snake;
         }
     }
 
     private void SetBorder()
     {
-        for (var row = 0; row < Height; row++)
+        for (var y = 0; y < Height; y++)
         {
-            for (var col = 0; col < Width; col++)
+            for (var x = 0; x < Width; x++)
             {
-                if (IsCellOnBorder(row, col))
+                if (IsCellOnBorder(y, x))
                 {
-                    cells[row, col] = CellType.Border;
+                    cells[y, x] = CellType.Border;
                 }
             }
         }
     }
 
-    private bool IsCellOnBorder(int row, int col)
+    private bool IsCellOnBorder(int y, int x)
     {
-        if (row == 0 || col == cells.GetLength(1) - 1 || col == 0 || row == cells.GetLength(0) - 1)
-        {
-            return true;
-        }
-
-        return false;
+        return y == 0 || y == Height - 1 || x == 0 || x == Width - 1;
     }
 
-    public CellType GetCell(int x, int y)
+    public CellType GetCell(int y, int x)
     {
         return cells[y, x];
     }
