@@ -4,4 +4,5 @@ public enum CellType
 {
     Empty,
     Border,
+    Snake,
 }
