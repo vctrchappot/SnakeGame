@@ -2,11 +2,11 @@
 
 public class GameBoard
 {
-    public int Width { get; } = 15;
-    public int Height { get; } = 15;
+    public readonly int Width = 15;
+    public readonly int Height = 15;
 
     private readonly CellType[,] cells;
-    private IList<SnakePositions> snakeCells = null!;
+    private IList<SnakePosition> snakeCells = null!;
 
     public GameBoard()
     {
@@ -26,11 +26,11 @@ public class GameBoard
         var centerX = Width / 2;
         var centerY = Height / 2;
 
-        snakeCells = new List<SnakePositions>
+        snakeCells = new List<SnakePosition>
         {
-            new SnakePositions(centerY, centerX + 1),
-            new SnakePositions(centerY, centerX),
-            new SnakePositions(centerY, centerX - 1),
+            new(centerY, centerX + 1),
+            new(centerY, centerX),
+            new(centerY, centerX - 1),
         };
 
         WriteSnake();
@@ -40,7 +40,7 @@ public class GameBoard
     {
         foreach (var positions in snakeCells)
         {
-            cells[positions.y, positions.x] = CellType.Snake;
+            cells[positions.Y, positions.X] = CellType.Snake;
         }
     }
 
