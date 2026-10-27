@@ -11,20 +11,22 @@ public static class ConsoleUI
                 switch (board.GetCell(x, y))
                 {
                     case CellType.Border:
-                    {
-                        Console.ForegroundColor = ConsoleColor.Blue;
+                        Console.ForegroundColor = ConsoleColor.DarkGreen;
                         break;
-                    }
 
                     case CellType.Empty:
                         Console.ForegroundColor = ConsoleColor.DarkGray;
+                        break;
+
+                    case CellType.Snake:
+                        Console.ForegroundColor = ConsoleColor.DarkBlue;
                         break;
 
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
 
-                Console.Write("■ ");
+                Console.Write("■  ");
                 Console.ResetColor();
             }
 
