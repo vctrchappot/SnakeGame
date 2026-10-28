@@ -17,7 +17,7 @@ public class Board
     private void InitializeBoard()
     {
         InitializeCells();
-        snake = new Snake(Width, Height, boardCells);
+        snake = new Snake(boardCells);
         SetBorder();
     }
 

@@ -4,15 +4,15 @@ public class Snake
 {
     private IList<SnakePosition> snakeCells = null!;
 
-    public Snake(int height, int width, CellType[,] board)
+    public Snake(CellType[,] board)
     {
-        InitializeSnake(height, width, board);
+        InitializeSnake(board);
     }
 
-    private void InitializeSnake(int height, int width, CellType[,] board)
+    private void InitializeSnake(CellType[,] board)
     {
-        var centerY = height / 2;
-        var centerX = width / 2;
+        var centerY = board.GetLength(0) / 2;
+        var centerX = board.GetLength(1) / 2;
 
         snakeCells = new List<SnakePosition>
         {
