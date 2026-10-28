@@ -2,7 +2,7 @@
 
 public static class ConsoleUI
 {
-    public static void PrintBoard(GameBoard board)
+    public static void PrintBoard(Board board)
     {
         for (var y = 0; y < board.Height; y++)
         {
