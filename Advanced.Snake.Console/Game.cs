@@ -12,5 +12,12 @@ public class Game
     private void StartGame()
     {
         board = new Board();
+
+        while (true)
+        {
+            RenderGame();
+        }
     }
+
+    private void RenderGame() { }
 }

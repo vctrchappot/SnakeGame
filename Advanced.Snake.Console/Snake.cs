@@ -24,6 +24,16 @@ public class Snake
         WriteSnake(board);
     }
 
+    private Direction GetSnakeHeadDirection()
+    {
+        if (snakeCells[0].Y == snakeCells[1].Y)
+        {
+            return snakeCells[0].X > snakeCells[1].X ? Direction.Right : Direction.Left;
+        }
+
+        return snakeCells[0].Y > snakeCells[1].Y ? Direction.Down : Direction.Up;
+    }
+
     private void WriteSnake(CellType[,] board)
     {
         foreach (var position in snakeCells)

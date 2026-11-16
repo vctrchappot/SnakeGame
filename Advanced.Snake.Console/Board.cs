@@ -2,7 +2,7 @@
 
 public class Board
 {
-    public readonly int Width = 15;
+    public readonly int Width = 17;
     public readonly int Height = 15;
 
     public readonly CellType[,] boardCells;
