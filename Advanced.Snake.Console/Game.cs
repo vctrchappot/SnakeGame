@@ -3,21 +3,57 @@
 public class Game
 {
     public Board board;
+    private Snake snake;
+    private bool gameOver;
 
     public Game()
     {
-        StartGame();
+        board = new Board();
+        snake = new Snake();
+
+        WriteSnake();
     }
 
-    private void StartGame()
+    private void MoveForward()
     {
-        board = new Board();
-
-        while (true)
+        if (!board.IsCellOnBorder(snake.nextHeadPosition))
         {
-            RenderGame();
+            board.CleanCell(snake.cells[^1]);
+            snake.MoveSnakeForward();
+            WriteSnake();
+            ConsoleUi.PrintBoard(board);
+            Console.Clear();
+        }
+        else
+        {
+            gameOver = true;
+            Console.Clear();
+            Console.WriteLine("Game Over!");
         }
     }
 
-    private void RenderGame() { }
+    private void WriteSnake()
+    {
+        foreach (var position in snake.GetCells())
+        {
+            board.GetBoard()[position.Y, position.X] = CellType.Snake;
+        }
+    }
+
+    public void Start()
+    {
+        gameOver = false;
+
+        while (!gameOver)
+        {
+            if (Console.KeyAvailable)
+            {
+                ChangeSnakeDirection();
+            }
+            else
+            {
+                MoveForward();
+            }
+        }
+    }
 }

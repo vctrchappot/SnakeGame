@@ -2,43 +2,56 @@
 
 public class Snake
 {
-    private IList<SnakePosition> snakeCells = null!;
+    public List<CellPosition> cells;
+    public CellPosition nextHeadPosition;
+    private Direction headDirection;
 
-    public Snake(CellType[,] board)
+    public Snake(int startX = 6, int startY = 6)
     {
-        InitializeSnake(board);
+        cells =
+        [
+            new CellPosition(startX, startY - 1),
+            new CellPosition(startX, startY),
+            new CellPosition(startX, startY + 1),
+        ];
+
+        nextHeadPosition = GetNextHeadPosition();
+        headDirection = GetHeadDirection();
     }
 
-    private void InitializeSnake(CellType[,] board)
+    private Direction GetHeadDirection()
     {
-        var centerY = board.GetLength(0) / 2;
-        var centerX = board.GetLength(1) / 2;
-
-        snakeCells = new List<SnakePosition>
+        if (cells[0].Y == cells[1].Y)
         {
-            new(centerY, centerX - 1),
-            new(centerY, centerX),
-            new(centerY, centerX + 1),
+            return cells[0].X > cells[1].X ? Direction.Right : Direction.Left;
+        }
+        return cells[0].Y > cells[1].Y ? Direction.Down : Direction.Up;
+    }
+
+    public void MoveSnakeForward()
+    {
+        cells.Insert(0, GetNextHeadPosition());
+        cells.RemoveAt(cells.Count - 1);
+
+        nextHeadPosition = GetNextHeadPosition();
+    }
+
+    private CellPosition GetNextHeadPosition()
+    {
+        var snakeHead = cells[0];
+
+        return headDirection switch
+        {
+            Direction.Right => snakeHead with { X = snakeHead.X + 1 },
+            Direction.Left => snakeHead with { X = snakeHead.X - 1 },
+            Direction.Down => snakeHead with { Y = snakeHead.Y + 1 },
+            Direction.Up => snakeHead with { Y = snakeHead.Y - 1 },
+            _ => throw new ArgumentOutOfRangeException(),
         };
-
-        WriteSnake(board);
     }
 
-    private Direction GetSnakeHeadDirection()
+    public IReadOnlyList<CellPosition> GetCells()
     {
-        if (snakeCells[0].Y == snakeCells[1].Y)
-        {
-            return snakeCells[0].X > snakeCells[1].X ? Direction.Right : Direction.Left;
-        }
-
-        return snakeCells[0].Y > snakeCells[1].Y ? Direction.Down : Direction.Up;
-    }
-
-    private void WriteSnake(CellType[,] board)
-    {
-        foreach (var position in snakeCells)
-        {
-            board[position.Y, position.X] = CellType.Snake;
-        }
+        return cells;
     }
 }
