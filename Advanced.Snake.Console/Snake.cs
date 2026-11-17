@@ -36,6 +36,20 @@ public class Snake
         nextHeadPosition = GetNextHeadPosition();
     }
 
+    public void ChangeHeadDirection()
+    {
+        var input = Console.ReadKey();
+
+        headDirection = input.Key switch
+        {
+            ConsoleKey.W => Direction.Up,
+            ConsoleKey.D => Direction.Right,
+            ConsoleKey.S => Direction.Down,
+            ConsoleKey.A => Direction.Left,
+            _ => throw new IndexOutOfRangeException($"{input} is not a valid key!"),
+        };
+    }
+
     private CellPosition GetNextHeadPosition()
     {
         var snakeHead = cells[0];

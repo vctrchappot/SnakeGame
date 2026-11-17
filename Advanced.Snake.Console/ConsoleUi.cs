@@ -16,7 +16,7 @@ public static class ConsoleUi
 
             Console.WriteLine();
         }
-        Thread.Sleep(250);
+        Thread.Sleep(350);
         Console.Clear();
     }
 
@@ -26,7 +26,7 @@ public static class ConsoleUi
         {
             CellType.Empty => ConsoleColor.DarkGray,
             CellType.Border => ConsoleColor.DarkGreen,
-            CellType.Snake => ConsoleColor.DarkBlue,
+            CellType.Snake => ConsoleColor.Blue,
             CellType.Prey => ConsoleColor.DarkRed,
             _ => throw new ArgumentOutOfRangeException(nameof(position)),
         };

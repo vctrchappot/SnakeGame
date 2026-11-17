@@ -40,6 +40,11 @@ public class Game
         }
     }
 
+    private void ChangeSnakeDirection()
+    {
+        snake.ChangeHeadDirection();
+    }
+
     public void Start()
     {
         gameOver = false;
