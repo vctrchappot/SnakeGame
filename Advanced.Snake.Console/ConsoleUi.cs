@@ -16,13 +16,14 @@ public static class ConsoleUi
 
             Console.WriteLine();
         }
-        Thread.Sleep(350);
+
+        Thread.Sleep(500);
         Console.Clear();
     }
 
     private static ConsoleColor GetCellColor(Board board, CellPosition position)
     {
-        return board.GetCell(position.Y, position.X) switch
+        return board.GetCell(position) switch
         {
             CellType.Empty => ConsoleColor.DarkGray,
             CellType.Border => ConsoleColor.DarkGreen,

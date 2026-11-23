@@ -5,6 +5,7 @@ public class Game
     public Board board;
     private Snake snake;
     private bool gameOver;
+    private CellPosition lastPreyPosition;
 
     public Game()
     {
@@ -16,10 +17,19 @@ public class Game
 
     private void MoveForward()
     {
-        if (!board.IsCellOnBorder(snake.nextHeadPosition))
+        if (!board.IsCellOnBorder(snake.GetNextHeadPosition()))
         {
             board.CleanCell(snake.cells[^1]);
-            snake.MoveSnakeForward();
+
+            if (board.GetCell(snake.GetNextHeadPosition()) == CellType.Prey)
+            {
+                snake.MoveSnakeForward(true);
+            }
+            else
+            {
+                snake.MoveSnakeForward(true);
+            }
+
             WriteSnake();
             ConsoleUi.PrintBoard(board);
             Console.Clear();
@@ -45,9 +55,46 @@ public class Game
         snake.ChangeHeadDirection();
     }
 
+    private void SpawnPrey()
+    {
+        while (true)
+        {
+            var position = new CellPosition(
+                Random.Shared.Next(1, board.Size.Height - 1),
+                Random.Shared.Next(1, board.Size.Width - 1)
+            );
+
+            if (board.IsCellEmpty(position))
+            {
+                board.GetBoard()[position.Y, position.X] = CellType.Prey;
+            }
+            else
+            {
+                continue;
+            }
+
+            break;
+        }
+    }
+
+    private bool isNextCellPrey()
+    {
+        if (
+            board.GetBoard()[snake.GetNextHeadPosition().Y, snake.GetNextHeadPosition().X]
+            == CellType.Prey
+        )
+        {
+            lastPreyPosition = snake.GetNextHeadPosition();
+            return true;
+        }
+
+        return false;
+    }
+
     public void Start()
     {
         gameOver = false;
+        SpawnPrey();
 
         while (!gameOver)
         {
@@ -55,10 +102,15 @@ public class Game
             {
                 ChangeSnakeDirection();
             }
-            else
+
+            bool isEating = isNextCellPrey();
+
+            if (isEating)
             {
-                MoveForward();
+                SpawnPrey();
             }
+
+            MoveForward();
         }
     }
 }

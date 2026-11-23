@@ -1,9 +1,10 @@
-﻿namespace Advanced.Snake;
+﻿using System.Diagnostics;
+
+namespace Advanced.Snake;
 
 public class Snake
 {
     public List<CellPosition> cells;
-    public CellPosition nextHeadPosition;
     private Direction headDirection;
 
     public Snake(int startX = 6, int startY = 6)
@@ -15,7 +16,6 @@ public class Snake
             new CellPosition(startX, startY + 1),
         ];
 
-        nextHeadPosition = GetNextHeadPosition();
         headDirection = GetHeadDirection();
     }
 
@@ -28,17 +28,18 @@ public class Snake
         return cells[0].Y > cells[1].Y ? Direction.Down : Direction.Up;
     }
 
-    public void MoveSnakeForward()
+    public void MoveSnakeForward(bool isEating)
     {
         cells.Insert(0, GetNextHeadPosition());
-        cells.RemoveAt(cells.Count - 1);
-
-        nextHeadPosition = GetNextHeadPosition();
+        if (isEating)
+        {
+            cells.RemoveAt(cells.Count - 1);
+        }
     }
 
     public void ChangeHeadDirection()
     {
-        var input = Console.ReadKey();
+        var input = Console.ReadKey(intercept: true);
 
         headDirection = input.Key switch
         {
@@ -50,7 +51,7 @@ public class Snake
         };
     }
 
-    private CellPosition GetNextHeadPosition()
+    public CellPosition GetNextHeadPosition()
     {
         var snakeHead = cells[0];
 
