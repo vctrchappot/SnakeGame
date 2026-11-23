@@ -47,7 +47,7 @@ public class Snake
             ConsoleKey.D => Direction.Right,
             ConsoleKey.S => Direction.Down,
             ConsoleKey.A => Direction.Left,
-            _ => throw new IndexOutOfRangeException($"{input} is not a valid key!"),
+            _ => headDirection,
         };
     }
 
