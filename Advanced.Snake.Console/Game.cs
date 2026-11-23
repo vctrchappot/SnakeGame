@@ -23,7 +23,7 @@ public class Game
 
             if (board.GetCell(snake.GetNextHeadPosition()) == CellType.Prey)
             {
-                snake.MoveSnakeForward(true);
+                snake.MoveSnakeForward(false);
             }
             else
             {
