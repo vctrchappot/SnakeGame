@@ -37,18 +37,32 @@ public class Snake
         }
     }
 
+    private bool ValidateTurn(ConsoleKeyInfo input)
+    {
+        return headDirection == MapKeyToDirection(input).Opposite;
+    }
+
     public void ChangeHeadDirection()
     {
         var input = Console.ReadKey(intercept: true);
 
-        headDirection = input.Key switch
+        if (!ValidateTurn(input))
         {
-            ConsoleKey.W => Direction.Up,
-            ConsoleKey.D => Direction.Right,
-            ConsoleKey.S => Direction.Down,
-            ConsoleKey.A => Direction.Left,
-            _ => headDirection,
+            headDirection = MapKeyToDirection(input).Move;
+        }
+    }
+
+    private (Direction Move, Direction Opposite) MapKeyToDirection(ConsoleKeyInfo input)
+    {
+        var keyDirections = new Dictionary<ConsoleKey, (Direction Move, Direction Opposite)>
+        {
+            { ConsoleKey.W, (Direction.Up, Direction.Down) },
+            { ConsoleKey.D, (Direction.Right, Direction.Left) },
+            { ConsoleKey.S, (Direction.Down, Direction.Up) },
+            { ConsoleKey.A, (Direction.Left, Direction.Right) },
         };
+
+        return keyDirections[input.Key];
     }
 
     public CellPosition GetNextHeadPosition()
