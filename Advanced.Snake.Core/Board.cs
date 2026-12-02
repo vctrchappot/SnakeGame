@@ -1,8 +1,8 @@
-﻿namespace Advanced.Snake;
+﻿namespace Advanced.Snake.Core;
 
 public class Board
 {
-    public readonly Dimensions Size = new(15, 15);
+    public readonly Dimensions Size = new(17, 13);
     private readonly CellType[,] cells;
 
     public Board()
