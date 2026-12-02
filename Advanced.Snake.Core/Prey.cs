@@ -6,6 +6,6 @@ public class Prey
 
     public Prey(CellPosition position)
     {
-        Position = position;
+        this.Position = position;
     }
 }
