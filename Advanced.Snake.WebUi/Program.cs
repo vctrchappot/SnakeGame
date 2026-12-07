@@ -1,4 +1,4 @@
-using Advance.Snake.Blazor.Components;
+using Advanced.Snake.WebUi.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
