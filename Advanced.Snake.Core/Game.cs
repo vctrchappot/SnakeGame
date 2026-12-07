@@ -1,18 +1,23 @@
-﻿namespace Advanced.Snake.Core;
+﻿using System.Timers;
+using Timer = System.Timers.Timer;
+
+namespace Advanced.Snake.Core;
 
 public class Game
 {
     private const int TickDelayMs = 500;
 
+    private readonly Timer aTimer;
+
     private readonly IInput input;
     private readonly IRender render;
 
     private readonly Board board;
-    private readonly Snake snake;
-    private readonly Prey prey;
+    private readonly SnakeBody snake;
+    private Prey? prey;
 
     public State GameState { get; private set; } = State.Ready;
-    public int Score { get; private set; }
+    private int Score { get; set; }
 
     public Game(IInput input, IRender render)
     {
@@ -20,15 +25,19 @@ public class Game
         this.render = render;
 
         board = new Board();
-        snake = new Snake(board.Size);
-        prey = new Prey(GetRandomEmptyPosition()!);
+        snake = new SnakeBody(board.Size);
+        
+        aTimer = new Timer(TickDelayMs);
+        aTimer.Elapsed += Tick;
+        aTimer.AutoReset = true;
 
         PlaceSnakeOnBoard();
+        SpawnPrey();
     }
 
     private bool IsSnakeEating()
     {
-        return snake.GetCells()[0] == prey.Position;
+        return snake.GetCells()[0] == prey?.Position;
     }
 
     private CellPosition? GetRandomEmptyPosition()
@@ -46,10 +55,7 @@ public class Game
             }
         }
 
-        if (emptyPositions.Count == 0)
-            return null;
-
-        return emptyPositions[Random.Shared.Next(emptyPositions.Count)];
+        return emptyPositions.Count == 0 ? null : emptyPositions[Random.Shared.Next(emptyPositions.Count)];
     }
 
     private bool CheckBorderCollision()
@@ -76,47 +82,45 @@ public class Game
         }
 
         board.GetBoard()[pos.Y, pos.X] = CellType.Prey;
-        prey.Position = pos;
+        prey = new Prey(pos);
+    }
+
+    public void Tick(object? sender, ElapsedEventArgs elapsedEventArgs)
+    {
+        if (input.IsInputAvailable())
+        {
+            snake.TryTurn(input.ReadDirection(snake.direction));
+        }
+
+        var isEating = IsSnakeEating();
+
+        if (!isEating)
+        {
+            board.CleanCell(snake.GetCells()[^1]);
+        }
+
+        snake.Move(isEating);
+
+        if (CheckBorderCollision() || snake.CheckSelfCollision())
+        {
+            GameState = State.GameOver;
+            return;
+        }
+
+        PlaceSnakeOnBoard();
+
+        if (isEating)
+        {
+            Score++;
+            SpawnPrey();
+        }
+
+        render.DisplayBoard(board);
     }
 
     public void Start()
     {
         GameState = State.Running;
-        SpawnPrey();
-
-        while (GameState == State.Running)
-        {
-            if (input.IsInputAvailable())
-            {
-                snake.TryTurn(input.ReadDirection(snake.direction));
-            }
-
-            var isEating = IsSnakeEating();
-
-            if (!isEating)
-            {
-                board.CleanCell(snake.GetCells()[^1]);
-            }
-
-            snake.Move(isEating);
-
-            if (CheckBorderCollision() || snake.CheckSelfCollision())
-            {
-                GameState = State.GameOver;
-                break;
-            }
-
-            PlaceSnakeOnBoard();
-
-            if (isEating)
-            {
-                Score++;
-                SpawnPrey();
-            }
-
-            render.DisplayBoard(board);
-
-            Thread.Sleep(TickDelayMs);
-        }
+        aTimer.Start();
     }
 }

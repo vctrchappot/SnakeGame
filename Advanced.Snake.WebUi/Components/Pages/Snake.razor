@@ -1,0 +1,22 @@
+﻿@page "/"
+
+<PageTitle>Snake</PageTitle>
+
+<h1>Snake</h1>
+
+<h2>Web-Version</h2>
+
+@if (currentBoard is not null)
+{
+    <div class="board">
+        @for (var row = 0; row < currentBoard.GetBoard().GetLength(0); row++)
+        {
+            <div class="row">
+                @for (var col = 0; col < currentBoard.GetBoard().GetLength(1); col++)
+                {
+                    <div class="cell">@currentBoard.GetBoard()[row, col]</div>
+                }
+            </div>
+        }
+    </div>
+}

@@ -55,10 +55,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Advanced.Snake.Core\Advanced.Snake.Core.csproj" />
   </ItemGroup>
 </Project>

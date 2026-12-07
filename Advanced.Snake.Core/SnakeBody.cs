@@ -1,6 +1,6 @@
 ﻿namespace Advanced.Snake.Core;
 
-public class Snake(Dimensions size)
+public class SnakeBody(Dimensions size)
 {
     private List<CellPosition> cells =
     [
