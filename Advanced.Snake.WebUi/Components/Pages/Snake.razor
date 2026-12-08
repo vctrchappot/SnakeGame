@@ -14,7 +14,7 @@
             <div class="row">
                 @for (var col = 0; col < currentBoard.GetBoard().GetLength(1); col++)
                 {
-                    <div class="cell">@currentBoard.GetBoard()[row, col]</div>
+                    <div class="cell @(currentBoard.GetBoard()[row, col])"></div>
                 }
             </div>
         }
