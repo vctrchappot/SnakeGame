@@ -5,20 +5,16 @@ namespace Advanced.Snake.WebUi.Components.Pages;
 
 public partial class Blazor : IDisplay, IInput
 {
-    private Game? game;
+    private Game game = null!;
     private CellType[,]? currentBoard;
     private Direction currentDirection = SnakeBody.StartDirection;
 
-    protected override void OnAfterRender(bool firstRender)
+    protected override void OnInitialized()
     {
-        if (!firstRender)
-            return;
-
         game = new Game(this, this);
-        StateHasChanged();
     }
 
-    public void RestartGame()
+    private void RestartGame()
     {
         game = new Game(this, this);
     }

@@ -9,7 +9,7 @@
 
     <h2>Web-Version</h2>
 
-    @if (currentBoard is not null && game is not null)
+    @if (currentBoard is not null)
     {
         <div class="board" tabindex="0" @onkeydown="OnKeyDown">
 
@@ -21,9 +21,9 @@
                         <button @onclick="game.ToggleGameState">
                             @(game.GameState switch
                             {
-                                State.Ready => "Start",
-                                State.Running => "Pause",
-                                State.Paused => "Resume",
+                                State.Ready => "▶ Start",
+                                State.Running => "‖ Pause",
+                                State.Paused => "▶︎‖ Resume",
                                 _ => "Start"
                             })
                         </button>
@@ -37,7 +37,7 @@
                 }
 
                 <div class="game-setting">
-                    <h1>GameState: @game.GameState</h1>
+                    <h1>@game.GameState</h1>
                 </div>
 
                 <div class="game-setting">
