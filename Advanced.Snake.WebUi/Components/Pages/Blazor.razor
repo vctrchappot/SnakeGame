@@ -1,0 +1,61 @@
+﻿@page "/"
+@using System.Diagnostics
+@using Advanced.Snake.Core
+
+<PageTitle>Snake</PageTitle>
+
+<div class="page">
+    <h1>Snake</h1>
+
+    <h2>Web-Version</h2>
+
+    @if (currentBoard is not null)
+    {
+        <div class="board" tabindex="0" @onkeydown="OnKeyDown">
+
+            <div class="game-settings">
+                
+                @if (game.GameState != State.GameOver)
+                {
+                    <div class="game-setting">
+                        <button @onclick="game.ToggleGameState">
+                            @(game.GameState switch
+                            {
+                                State.Ready => "▶ Start",
+                                State.Running => "‖ Pause",
+                                State.Paused => "▶︎‖ Resume",
+                                _ => "Start"
+                            })
+                        </button>
+                    </div>
+                }
+                else
+                {
+                    <div class="game-setting">
+                        <button @onclick="RestartGame">Restart</button>
+                    </div>
+                }
+
+                <div class="game-setting">
+                    <h1>@game.GameState</h1>
+                </div>
+
+                <div class="game-setting">
+                    <h1>@GetScore()</h1>
+                </div>
+            </div>
+
+            <div class="board">
+                @for (var row = 0; row < currentBoard.GetLength(0); row++)
+                {
+                    <div class="row">
+                        @for (var col = 0; col < currentBoard.GetLength(1); col++)
+                        {
+                            <div class="cell @(currentBoard[row, col])"></div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

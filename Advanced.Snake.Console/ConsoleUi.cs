@@ -1,14 +1,17 @@
-﻿namespace Advanced.Snake;
+﻿using Advanced.Snake.Core;
 
-public static class ConsoleUi
+namespace Advanced.Snake;
+
+public class ConsoleUi : IDisplay
 {
-    public static void PrintBoard(Board board)
+    public void DisplayBoard(Board newBoard)
     {
-        for (var y = 0; y < board.Size.Height; y++)
+        Console.Clear();
+        for (var y = 0; y < newBoard.Size.Height; y++)
         {
-            for (var x = 0; x < board.Size.Width; x++)
+            for (var x = 0; x < newBoard.Size.Width; x++)
             {
-                Console.ForegroundColor = GetCellColor(board, new CellPosition(y, x));
+                Console.ForegroundColor = GetCellColor(newBoard, new Position(y, x));
 
                 Console.Write(" ■ ");
                 Console.ResetColor();
@@ -16,13 +19,16 @@ public static class ConsoleUi
 
             Console.WriteLine();
         }
-        Thread.Sleep(350);
-        Console.Clear();
     }
 
-    private static ConsoleColor GetCellColor(Board board, CellPosition position)
+    public void DisplayGameOver()
     {
-        return board.GetCell(position.Y, position.X) switch
+        throw new NotImplementedException();
+    }
+
+    private static ConsoleColor GetCellColor(Board board, Position position)
+    {
+        return board.GetCell(position) switch
         {
             CellType.Empty => ConsoleColor.DarkGray,
             CellType.Border => ConsoleColor.DarkGreen,
