@@ -1,6 +1,6 @@
 ﻿namespace Advanced.Snake.Core;
 
-public interface IRender
+public interface IDisplay
 {
     void DisplayBoard(Board board);
 }

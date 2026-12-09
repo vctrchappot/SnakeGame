@@ -2,9 +2,9 @@
 
 public class Prey
 {
-    public CellPosition Position;
+    public Position Position;
 
-    public Prey(CellPosition position)
+    public Prey(Position position)
     {
         Position = position;
     }

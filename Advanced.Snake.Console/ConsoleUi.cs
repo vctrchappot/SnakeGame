@@ -2,7 +2,7 @@
 
 namespace Advanced.Snake;
 
-public class ConsoleUi : IRender
+public class ConsoleUi : IDisplay
 {
     public void DisplayBoard(Board board)
     {
@@ -11,7 +11,7 @@ public class ConsoleUi : IRender
         {
             for (var x = 0; x < board.Size.Width; x++)
             {
-                Console.ForegroundColor = GetCellColor(board, new CellPosition(y, x));
+                Console.ForegroundColor = GetCellColor(board, new Position(y, x));
 
                 Console.Write(" ■ ");
                 Console.ResetColor();
@@ -21,7 +21,7 @@ public class ConsoleUi : IRender
         }
     }
 
-    private static ConsoleColor GetCellColor(Board board, CellPosition position)
+    private static ConsoleColor GetCellColor(Board board, Position position)
     {
         return board.GetCell(position) switch
         {

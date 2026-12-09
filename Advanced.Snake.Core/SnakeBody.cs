@@ -2,7 +2,7 @@
 
 public class SnakeBody(Dimensions size)
 {
-    private List<CellPosition> cells =
+    private List<Position> cells =
     [
         new(size.Height / 2, size.Width / 2 - 1),
         new(size.Height / 2, size.Width / 2),
@@ -53,7 +53,7 @@ public class SnakeBody(Dimensions size)
         };
     }
 
-    private CellPosition GetNextHeadPosition()
+    public Position GetNextHeadPosition()
     {
         var head = cells[0];
 
@@ -67,7 +67,7 @@ public class SnakeBody(Dimensions size)
         };
     }
 
-    public IReadOnlyList<CellPosition> GetCells()
+    public IReadOnlyList<Position> GetCells()
     {
         return cells;
     }
