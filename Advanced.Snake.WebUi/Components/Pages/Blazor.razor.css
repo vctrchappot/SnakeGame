@@ -1,4 +1,5 @@
-﻿body {
+﻿.page {
+    padding: 2em;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 

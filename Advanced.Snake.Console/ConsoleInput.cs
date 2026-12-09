@@ -4,7 +4,7 @@ namespace Advanced.Snake;
 
 public class ConsoleInput : IInput
 {
-    private Direction lastDirection;
+    private Direction lastDirection = SnakeBody.StartDirection;
     
     public Direction ReadDirection()
     {

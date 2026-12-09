@@ -5,42 +5,45 @@ namespace Advanced.Snake.WebUi.Components.Pages;
 
 public partial class Blazor : IDisplay, IInput
 {
-    private Game game;
-    private Board? currentBoard;
-    private Direction currentDirection;
-    private Position headPosition;
-    
+    private Game? game;
+    private CellType[,]? currentBoard;
+    private Direction currentDirection = SnakeBody.StartDirection;
+
     protected override void OnAfterRender(bool firstRender)
     {
         if (!firstRender)
             return;
 
         game = new Game(this, this);
-        game.Start();
+        StateHasChanged();
+    }
+
+    public void RestartGame()
+    {
+        game = new Game(this, this);
     }
 
     public void DisplayBoard(Board board)
     {
-        currentBoard = board;
+        currentBoard = (CellType[,])board.GetBoard().Clone();
         InvokeAsync(StateHasChanged);
     }
-    
+
+    public void DisplayGameOver()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
     private void OnKeyDown(KeyboardEventArgs eventArgs)
     {
-        Console.WriteLine("INPUT ERKANNT !");
         currentDirection = eventArgs.Key.ToLowerInvariant() switch
         {
-            "w" or "arrowup"    => Direction.Up,
             "a" or "arrowleft"  => Direction.Left,
+            "w" or "arrowup"    => Direction.Up,
             "s" or "arrowdown"  => Direction.Down,
             "d" or "arrowright" => Direction.Right,
             _                   => currentDirection
         };
-    }
-
-    private Position GetSnakeHeadPosition()
-    {
-        return game.Snake.GetCells()[0];
     }
 
     private int GetScore()

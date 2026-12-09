@@ -9,7 +9,9 @@ public class SnakeBody(Dimensions size)
         new(size.Height / 2, size.Width / 2 + 1),
     ];
 
-    public Direction direction = Direction.Left;
+    public const Direction StartDirection = Direction.Left;
+
+    public Direction direction = StartDirection;
 
     public void Move(bool grow)
     {
@@ -28,7 +30,7 @@ public class SnakeBody(Dimensions size)
         return direction != GetOppositeKeyDirection(newDirection);
     }
 
-    public void TryTurn(Direction newDirection)
+    public void Turn(Direction newDirection)
     {
         if (ValidateTurn(newDirection))
         {

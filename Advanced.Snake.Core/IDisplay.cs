@@ -2,5 +2,6 @@
 
 public interface IDisplay
 {
-    void DisplayBoard(Board board);
+    void DisplayBoard(Board newBoard);
+    void DisplayGameOver();
 }

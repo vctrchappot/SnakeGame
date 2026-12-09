@@ -4,14 +4,14 @@ namespace Advanced.Snake;
 
 public class ConsoleUi : IDisplay
 {
-    public void DisplayBoard(Board board)
+    public void DisplayBoard(Board newBoard)
     {
         Console.Clear();
-        for (var y = 0; y < board.Size.Height; y++)
+        for (var y = 0; y < newBoard.Size.Height; y++)
         {
-            for (var x = 0; x < board.Size.Width; x++)
+            for (var x = 0; x < newBoard.Size.Width; x++)
             {
-                Console.ForegroundColor = GetCellColor(board, new Position(y, x));
+                Console.ForegroundColor = GetCellColor(newBoard, new Position(y, x));
 
                 Console.Write(" ■ ");
                 Console.ResetColor();
@@ -19,6 +19,11 @@ public class ConsoleUi : IDisplay
 
             Console.WriteLine();
         }
+    }
+
+    public void DisplayGameOver()
+    {
+        throw new NotImplementedException();
     }
 
     private static ConsoleColor GetCellColor(Board board, Position position)
