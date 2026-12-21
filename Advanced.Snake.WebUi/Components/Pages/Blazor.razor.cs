@@ -7,7 +7,7 @@ public partial class Blazor : IDisplay, IInput
 {
     private Game game = null!;
     private CellType[,]? currentBoard;
-    private Direction currentDirection = SnakeBody.StartDirection;
+    private Direction currentDirection = Core.Snake.StartDirection;
 
     protected override void OnInitialized()
     {
@@ -21,7 +21,7 @@ public partial class Blazor : IDisplay, IInput
 
     public void DisplayBoard(Board board)
     {
-        currentBoard = (CellType[,])board.GetBoard().Clone();
+        currentBoard = board.GetBoard();
         InvokeAsync(StateHasChanged);
     }
 

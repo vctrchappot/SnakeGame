@@ -1,6 +1,6 @@
 ﻿namespace Advanced.Snake.Core;
 
-public class SnakeBody(Dimensions size)
+public class Snake(Dimensions size)
 {
     private List<Position> cells =
     [
@@ -10,8 +10,9 @@ public class SnakeBody(Dimensions size)
     ];
 
     public const Direction StartDirection = Direction.Left;
-
-    public Direction direction = StartDirection;
+    public Position Head => cells[0]; 
+    
+    private Direction direction = StartDirection;
 
     public void Move(bool grow)
     {

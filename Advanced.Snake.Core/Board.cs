@@ -37,6 +37,23 @@ public class Board
             || position.X == 0
             || position.X == Size.Width - 1;
     }
+    public Position? GetRandomEmptyPosition()
+    {
+        var emptyPositions = new List<Position>();
+
+        for (var row = 1; row < Size.Height - 1; row++)
+        {
+            for (var col = 1; col < Size.Width - 1; col++)
+            {
+                var position = new Position(row, col);
+
+                if (IsCellEmpty(position))
+                    emptyPositions.Add(position);
+            }
+        }
+
+        return emptyPositions.Count == 0 ? null : emptyPositions[Random.Shared.Next(emptyPositions.Count)];
+    }
 
     public bool IsCellEmpty(Position position)
     {
