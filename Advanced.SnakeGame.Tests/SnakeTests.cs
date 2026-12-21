@@ -1,10 +1,10 @@
-using Advanced.SnakeGame.Core;
+﻿using Advanced.SnakeGame.Core;
 
-namespace Advanced.SnakeGame.Testing;
+namespace Advanced.SnakeGame.Tests;
 
 public class SnakeTests
 {
-    [Test]
+    [Fact]
     public void Move_WhenDirectionIsUp_HeadMovesOneCellUp()
     {
         // Arrange
@@ -16,10 +16,10 @@ public class SnakeTests
         snake.Move(false);
 
         // Assert
-        Assert.That(snake.Head, Is.EqualTo(headBefore with { Y = headBefore.Y - 1 }));
+        Assert.Equal(headBefore with { Y = headBefore.Y - 1 }, snake.Head);
     }
     
-    [Test]
+    [Fact]
     public void Move_WhenDirectionIsDown_HeadMovesOneCellDown()
     {
         // Arrange
@@ -31,10 +31,10 @@ public class SnakeTests
         snake.Move(false);
 
         // Assert
-        Assert.That(snake.Head, Is.EqualTo(headBefore with { Y = headBefore.Y + 1 }));
+        Assert.Equal(headBefore with { Y = headBefore.Y + 1 }, snake.Head);
     }
     
-    [Test]
+    [Fact]
     public void Move_WhenDirectionIsLeft_HeadMovesOneCellLeft()
     {
         // Arrange
@@ -46,10 +46,10 @@ public class SnakeTests
         snake.Move(false);
 
         // Assert
-        Assert.That(snake.Head, Is.EqualTo(headBefore with { X = headBefore.X - 1 }));
+        Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
     }
     
-    [Test]
+    [Fact]
     public void Move_WhenDirectionIsRight_HeadMovesOneCellRight()
     {
         // Arrange
@@ -62,6 +62,6 @@ public class SnakeTests
         snake.Move(false);
 
         // Assert
-        Assert.That(snake.Head, Is.EqualTo(headBefore with { X = headBefore.X + 1 }));
+        Assert.Equal(headBefore with { X = headBefore.X + 1 }, snake.Head);
     }
 }

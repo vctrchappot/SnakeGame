@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="Advanced.SnakeGame.WebUi/Advanced.SnakeGame.WebUi.csproj" />
+  <Project Path="Advanced.SnakeGame.Tests/Advanced.SnakeGame.Tests.csproj" />
   <Project Path="Advanced.SnakeGame.Console/Advanced.SnakeGame.Console.csproj" />
   <Project Path="Advanced.SnakeGame.Core/Advanced.SnakeGame.Core.csproj" />
-  <Project Path="Advanced.SnakeGame.Testing/Advanced.SnakeGame.Testing.csproj" />
 </Solution>
