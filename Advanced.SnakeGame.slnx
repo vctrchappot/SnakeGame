@@ -2,4 +2,5 @@
   <Project Path="Advanced.Snake.WebUi/Advanced.Snake.WebUi.csproj" />
   <Project Path="Advanced.Snake.Console/Advanced.Snake.Console.csproj" />
   <Project Path="Advanced.Snake.Core/Advanced.Snake.Core.csproj" />
+  <Project Path="Advanced.SnakeGame.Testing/Advanced.SnakeGame.Testing.csproj" />
 </Solution>
