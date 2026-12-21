@@ -1,6 +1,75 @@
-bin/
-obj/
+# ===== Build-Ausgaben (.NET) =====
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+publish/
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+
+# ===== Test- & Coverage-Ergebnisse =====
+[Tt]est[Rr]esult*/
+*.trx
+coverage/
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+TestResults/
+
+# ===== NuGet =====
 /packages/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# ===== Rider / JetBrains =====
+.idea/
+*.iml
 riderModule.iml
-/_ReSharper.Caches/
-/.idea
+_ReSharper.Caches/
+*.DotSettings.user
+*.sln.DotSettings.user
+
+# ===== Visual Studio / VS Code =====
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ===== Blazor / ASP.NET =====
+# Lokale Geheimnisse und Entwicklungs-Overrides
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.pubxml.user
+launchSettings.local.json
+# Generierte Web-Assets
+**/wwwroot/lib/
+.sass-cache/
+node_modules/
+
+# ===== Logs & Temp =====
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# ===== Betriebssystem =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ===== Claude Code (lokal) =====
+.claude/settings.local.json
