@@ -2,14 +2,17 @@
 
 public class Snake(Dimensions size)
 {
-    private List<CellPosition> cells =
+    private List<Position> cells =
     [
         new(size.Height / 2, size.Width / 2 - 1),
         new(size.Height / 2, size.Width / 2),
         new(size.Height / 2, size.Width / 2 + 1),
     ];
 
-    public Direction direction = Direction.Left;
+    public const Direction StartDirection = Direction.Left;
+    public Position Head => cells[0]; 
+    
+    private Direction direction = StartDirection;
 
     public void Move(bool grow)
     {
@@ -28,7 +31,7 @@ public class Snake(Dimensions size)
         return direction != GetOppositeKeyDirection(newDirection);
     }
 
-    public void TryTurn(Direction newDirection)
+    public void Turn(Direction newDirection)
     {
         if (ValidateTurn(newDirection))
         {
@@ -53,7 +56,7 @@ public class Snake(Dimensions size)
         };
     }
 
-    private CellPosition GetNextHeadPosition()
+    public Position GetNextHeadPosition()
     {
         var head = cells[0];
 
@@ -67,7 +70,7 @@ public class Snake(Dimensions size)
         };
     }
 
-    public IReadOnlyList<CellPosition> GetCells()
+    public IReadOnlyList<Position> GetCells()
     {
         return cells;
     }

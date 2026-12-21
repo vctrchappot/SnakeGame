@@ -4,22 +4,24 @@ namespace Advanced.Snake;
 
 public class ConsoleInput : IInput
 {
-    public Direction ReadDirection(Direction currentDirection)
+    private Direction lastDirection = Core.Snake.StartDirection;
+    
+    public Direction ReadDirection()
     {
-        var input = Console.ReadKey(intercept: true);
-
-        return input.Key switch
+        if (Console.KeyAvailable)
         {
-            ConsoleKey.W => Direction.Up,
-            ConsoleKey.D => Direction.Right,
-            ConsoleKey.S => Direction.Down,
-            ConsoleKey.A => Direction.Left,
-            _ => currentDirection,
-        };
-    }
+            var input = Console.ReadKey(intercept: true);
 
-    public bool IsInputAvailable()
-    {
-        return Console.KeyAvailable;
+            lastDirection = input.Key switch
+            {
+                ConsoleKey.W => Direction.Up,
+                ConsoleKey.D => Direction.Right,
+                ConsoleKey.S => Direction.Down,
+                ConsoleKey.A => Direction.Left,
+                _ => lastDirection
+            };
+        }
+
+        return lastDirection;
     }
 }

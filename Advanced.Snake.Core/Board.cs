@@ -2,7 +2,7 @@
 
 public class Board
 {
-    public readonly Dimensions Size = new(17, 13);
+    public readonly Dimensions Size = new(15, 15);
     private readonly CellType[,] cells;
 
     public Board()
@@ -17,7 +17,7 @@ public class Board
         {
             for (var x = 0; x < Size.Width; x++)
             {
-                if (IsCellOnBorder(new CellPosition(y, x)))
+                if (IsCellOnBorder(new Position(y, x)))
                 {
                     cells[y, x] = CellType.Border;
                 }
@@ -25,25 +25,42 @@ public class Board
         }
     }
 
-    public void CleanCell(CellPosition cell)
+    public void CleanCell(Position cell)
     {
         cells[cell.Y, cell.X] = CellType.Empty;
     }
 
-    public bool IsCellOnBorder(CellPosition position)
+    public bool IsCellOnBorder(Position position)
     {
         return position.Y == 0
             || position.Y == Size.Height - 1
             || position.X == 0
             || position.X == Size.Width - 1;
     }
+    public Position? GetRandomEmptyPosition()
+    {
+        var emptyPositions = new List<Position>();
 
-    public bool IsCellEmpty(CellPosition position)
+        for (var row = 1; row < Size.Height - 1; row++)
+        {
+            for (var col = 1; col < Size.Width - 1; col++)
+            {
+                var position = new Position(row, col);
+
+                if (IsCellEmpty(position))
+                    emptyPositions.Add(position);
+            }
+        }
+
+        return emptyPositions.Count == 0 ? null : emptyPositions[Random.Shared.Next(emptyPositions.Count)];
+    }
+
+    public bool IsCellEmpty(Position position)
     {
         return cells[position.Y, position.X] == CellType.Empty;
     }
 
-    public CellType GetCell(CellPosition position)
+    public CellType GetCell(Position position)
     {
         return cells[position.Y, position.X];
     }
