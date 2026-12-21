@@ -1,9 +1,12 @@
-﻿namespace Advanced.Snake;
+﻿using Advanced.Snake.Core;
 
-public static class ConsoleUi
+namespace Advanced.Snake;
+
+public class ConsoleUi : IRender
 {
-    public static void PrintBoard(Board board)
+    public void DisplayBoard(Board board)
     {
+        Console.Clear();
         for (var y = 0; y < board.Size.Height; y++)
         {
             for (var x = 0; x < board.Size.Width; x++)
@@ -16,13 +19,11 @@ public static class ConsoleUi
 
             Console.WriteLine();
         }
-        Thread.Sleep(350);
-        Console.Clear();
     }
 
     private static ConsoleColor GetCellColor(Board board, CellPosition position)
     {
-        return board.GetCell(position.Y, position.X) switch
+        return board.GetCell(position) switch
         {
             CellType.Empty => ConsoleColor.DarkGray,
             CellType.Border => ConsoleColor.DarkGreen,

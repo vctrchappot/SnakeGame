@@ -1,8 +1,8 @@
-﻿namespace Advanced.Snake;
+﻿namespace Advanced.Snake.Core;
 
 public class Board
 {
-    public readonly Dimensions Size = new(13, 13);
+    public readonly Dimensions Size = new(17, 13);
     private readonly CellType[,] cells;
 
     public Board()
@@ -38,9 +38,14 @@ public class Board
             || position.X == Size.Width - 1;
     }
 
-    public CellType GetCell(int y, int x)
+    public bool IsCellEmpty(CellPosition position)
     {
-        return cells[y, x];
+        return cells[position.Y, position.X] == CellType.Empty;
+    }
+
+    public CellType GetCell(CellPosition position)
+    {
+        return cells[position.Y, position.X];
     }
 
     public CellType[,] GetBoard()

@@ -1,4 +1,4 @@
-﻿namespace Advanced.Snake;
+﻿namespace Advanced.Snake.Core;
 
 public enum Direction
 {
