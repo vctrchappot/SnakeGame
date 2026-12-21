@@ -1,6 +1,6 @@
-﻿using Advanced.Snake.Core;
+﻿using Advanced.SnakeGame.Core;
 
-namespace Advanced.Snake;
+namespace Advanced.SnakeGame;
 
 public class ConsoleInput : IInput
 {

@@ -1,7 +1,7 @@
 ﻿using System.Timers;
 using Timer = System.Timers.Timer;
 
-namespace Advanced.Snake.Core;
+namespace Advanced.SnakeGame.Core;
 
 public class Game
 {

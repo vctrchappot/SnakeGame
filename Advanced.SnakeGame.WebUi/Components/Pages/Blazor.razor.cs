@@ -1,7 +1,7 @@
-﻿using Advanced.Snake.Core;
+﻿using Advanced.SnakeGame.Core;
 using Microsoft.AspNetCore.Components.Web;
 
-namespace Advanced.Snake.WebUi.Components.Pages;
+namespace Advanced.SnakeGame.WebUi.Components.Pages;
 
 public partial class Blazor : IDisplay, IInput
 {

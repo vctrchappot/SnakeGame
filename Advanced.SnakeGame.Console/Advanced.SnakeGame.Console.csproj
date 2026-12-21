@@ -4,9 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>Advanced.Snake</RootNamespace>
+    <RootNamespace>Advanced.SnakeGame</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Advanced.Snake.Core\Advanced.Snake.Core.csproj" />
+    <ProjectReference Include="..\Advanced.SnakeGame.Core\Advanced.SnakeGame.Core.csproj" />
   </ItemGroup>
 </Project>

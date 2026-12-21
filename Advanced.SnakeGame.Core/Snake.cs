@@ -1,8 +1,8 @@
-﻿namespace Advanced.Snake.Core;
+﻿namespace Advanced.SnakeGame.Core;
 
 public class Snake(Dimensions size)
 {
-    private List<Position> cells =
+    private readonly List<Position> cells =
     [
         new(size.Height / 2, size.Width / 2 - 1),
         new(size.Height / 2, size.Width / 2),
@@ -58,14 +58,12 @@ public class Snake(Dimensions size)
 
     public Position GetNextHeadPosition()
     {
-        var head = cells[0];
-
         return direction switch
         {
-            Direction.Right => head with { X = head.X + 1 },
-            Direction.Left => head with { X = head.X - 1 },
-            Direction.Down => head with { Y = head.Y + 1 },
-            Direction.Up => head with { Y = head.Y - 1 },
+            Direction.Right => Head with { X = Head.X + 1 },
+            Direction.Left => Head with { X = Head.X - 1 },
+            Direction.Down => Head with { Y = Head.Y + 1 },
+            Direction.Up => Head with { Y = Head.Y - 1 },
             _ => throw new ArgumentOutOfRangeException(),
         };
     }

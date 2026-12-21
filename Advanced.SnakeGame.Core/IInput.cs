@@ -1,4 +1,4 @@
-﻿namespace Advanced.Snake.Core;
+﻿namespace Advanced.SnakeGame.Core;
 
 public interface IInput
 {
