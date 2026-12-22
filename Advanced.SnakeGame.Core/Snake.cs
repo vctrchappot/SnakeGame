@@ -15,18 +15,14 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
     
     private Direction direction = StartDirection;
 
-    public void Move(bool grow)
+    public void Move(bool grow = false)
     {
-        var nextHeadPosition = GetNextHeadPosition();
+        cells.Insert(0, GetNextHeadPosition());
 
-        cells.Insert(0, nextHeadPosition);
-
-        if (grow)
+        if (!grow && cells.Count > 1)
         {
-            return;
+            cells.RemoveAt(cells.Count - 1);
         }
-        
-        cells.RemoveAt(cells.Count - 1);
     }
 
     private bool ValidateTurn(Direction newDirection)
@@ -42,14 +38,14 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
         }
     }
 
+    public bool CheckSelfCollision()
+    {
+        return cells.Skip(1).Contains(cells[0]);
+    }
     
     public bool IsSnakeEating(Position preyPos)
     {
         return GetNextHeadPosition() == preyPos;
-    }
-    public bool CheckSelfCollision()
-    {
-        return cells.Skip(1).Contains(cells[0]);
     }
 
     private static Direction GetOppositeKeyDirection(Direction inputDirection)
