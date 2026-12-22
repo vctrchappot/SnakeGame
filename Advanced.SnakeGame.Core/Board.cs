@@ -55,7 +55,7 @@ public class Board
         return emptyPositions.Count == 0 ? null : emptyPositions[Random.Shared.Next(emptyPositions.Count)];
     }
 
-    public bool IsCellEmpty(Position position)
+    private bool IsCellEmpty(Position position)
     {
         return cells[position.Y, position.X] == CellType.Empty;
     }
