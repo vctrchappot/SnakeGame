@@ -2,11 +2,12 @@
 
 public class Board
 {
-    public readonly Dimensions Size = new(15, 15);
+    public readonly Dimensions Size;
     private readonly CellType[,] cells;
 
-    public Board()
+    public Board(Dimensions boardSize)
     {
+        Size = boardSize;
         cells = new CellType[Size.Height, Size.Width];
         SetBorder();
     }

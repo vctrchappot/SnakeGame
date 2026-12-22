@@ -23,9 +23,18 @@ public class Game
     {
         this.input = input;
         this.display = display;
-
-        board = new Board();
-        snake = new Snake(board.Size);
+        
+        board = new Board(new Dimensions(15, 15));
+        
+        var midY = board.Size.Height / 2;
+        var midX = board.Size.Width / 2;
+        
+        snake = new Snake(
+            board.Size,
+            new Position(midY, midX - 1),
+            new Position(midY, midX),
+            new Position(midY, midX + 1)
+        );
         
         gameTimer = new Timer(TickDelayMs);
         gameTimer.Elapsed += Tick;

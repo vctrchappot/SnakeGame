@@ -10,7 +10,7 @@ public static class SnakeTests
         public void WhenDirectionIsUp_HeadMovesOneCellUp()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             snake.Turn(Direction.Up);
             var headBefore = snake.Head;
 
@@ -25,7 +25,7 @@ public static class SnakeTests
         public void WhenDirectionIsDown_HeadMovesOneCellDown()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             snake.Turn(Direction.Down);
             var headBefore = snake.Head;
 
@@ -40,7 +40,7 @@ public static class SnakeTests
         public void WhenDirectionIsLeft_HeadMovesOneCellLeft()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             snake.Turn(Direction.Left);
             var headBefore = snake.Head;
 
@@ -55,7 +55,7 @@ public static class SnakeTests
         public void WhenDirectionIsRight_HeadMovesOneCellRight()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             snake.Turn(Direction.Up);
             snake.Turn(Direction.Right);
             var headBefore = snake.Head;
@@ -71,7 +71,7 @@ public static class SnakeTests
         public void WhenDirectionIsInvalid_HeadDoesNotMoveRight()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             snake.Turn(Direction.Right);
             var headBefore = snake.Head;
 
@@ -89,7 +89,7 @@ public static class SnakeTests
         public void WhenPreyIsEaten_SnakeLenghtIncreases()
         {
             // Arrange
-            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var snake = Default.GetDefaultSnake(null);
             var lengthBefore = snake.Length;
 
             // Act
@@ -97,6 +97,19 @@ public static class SnakeTests
 
             // Assert
             Assert.Equal(lengthBefore + 1, snake.Length);
+        }
+    }
+
+    private class Default
+    {
+        public static Snake GetDefaultSnake(Position? headPos)
+        {
+            return new Snake(
+                new Dimensions(10, 10),
+                headPos ?? new Position(5, 5 - 1),
+                new Position(5, 5),
+                new Position(5, 5 + 1)
+            );
         }
     }
 }

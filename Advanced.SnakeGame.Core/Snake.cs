@@ -1,12 +1,12 @@
 ﻿namespace Advanced.SnakeGame.Core;
 
-public class Snake(Dimensions size)
+public class Snake(Dimensions size, Position head, Position body, Position tail)
 {
     private readonly List<Position> cells =
     [
-        new(size.Height / 2, size.Width / 2 - 1),
-        new(size.Height / 2, size.Width / 2),
-        new(size.Height / 2, size.Width / 2 + 1),
+        new(head.Y, head.X),
+        new(body.Y, body.X),
+        new(body.Y, tail.X),
     ];
 
     public const Direction StartDirection = Direction.Left;
