@@ -10,7 +10,7 @@ public class Snake(Dimensions size)
     ];
 
     public const Direction StartDirection = Direction.Left;
-    public Position Head => cells[0]; 
+    public Position Head => cells[0];
     
     private Direction direction = StartDirection;
 
@@ -20,10 +20,12 @@ public class Snake(Dimensions size)
 
         cells.Insert(0, nextHeadPosition);
 
-        if (!grow)
+        if (grow)
         {
-            cells.RemoveAt(cells.Count - 1);
+            return;
         }
+        
+        cells.RemoveAt(cells.Count - 1);
     }
 
     private bool ValidateTurn(Direction newDirection)
