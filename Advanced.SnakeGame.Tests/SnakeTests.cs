@@ -100,6 +100,36 @@ public static class SnakeTests
         }
     }
 
+    public class Collision
+    {
+        [Fact]
+        public void WhenPositionHitsBorder_ReturnsTrue()
+        {
+            // Arrange
+            var board = new Board(new Dimensions(Height: 1, Width: 1));
+            var position = new Position(0, 0);
+
+            // Act
+            var hasCollided = board.CheckBorderCollision(position);
+
+            // Assert
+            Assert.True(hasCollided);
+        }
+        
+        [Fact]
+        public void WhenSnakeCollidesWithSelf_ReturnsTrue()
+        {
+            // Arrange
+            var snake = Default.GetDefaultSnake(new Position(5, 5));
+
+            // Act
+            var hasCollided = snake.CheckSelfCollision();
+
+            // Assert
+            Assert.True(hasCollided);
+        }
+    }
+
     private class Default
     {
         public static Snake GetDefaultSnake(Position? headPos)
