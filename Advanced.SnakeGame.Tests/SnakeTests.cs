@@ -7,7 +7,7 @@ public static class SnakeTests
     public class Move
     {
         [Fact]
-        public void Move_WhenDirectionIsUp_HeadMovesOneCellUp()
+        public void WhenDirectionIsUp_HeadMovesOneCellUp()
         {
             // Arrange
             var snake = new Snake(new Dimensions(Height: 10, Width: 10));
@@ -22,7 +22,7 @@ public static class SnakeTests
         }
     
         [Fact]
-        public void Move_WhenDirectionIsDown_HeadMovesOneCellDown()
+        public void WhenDirectionIsDown_HeadMovesOneCellDown()
         {
             // Arrange
             var snake = new Snake(new Dimensions(Height: 10, Width: 10));
@@ -37,7 +37,7 @@ public static class SnakeTests
         }
     
         [Fact]
-        public void Move_WhenDirectionIsLeft_HeadMovesOneCellLeft()
+        public void WhenDirectionIsLeft_HeadMovesOneCellLeft()
         {
             // Arrange
             var snake = new Snake(new Dimensions(Height: 10, Width: 10));
@@ -52,7 +52,7 @@ public static class SnakeTests
         }
     
         [Fact]
-        public void Move_WhenDirectionIsRight_HeadMovesOneCellRight()
+        public void WhenDirectionIsRight_HeadMovesOneCellRight()
         {
             // Arrange
             var snake = new Snake(new Dimensions(Height: 10, Width: 10));
@@ -68,7 +68,7 @@ public static class SnakeTests
         }
         
         [Fact]
-        public void Move_WhenDirectionIsInvalid_HeadDoesNotMoveRight()
+        public void WhenDirectionIsInvalid_HeadDoesNotMoveRight()
         {
             // Arrange
             var snake = new Snake(new Dimensions(Height: 10, Width: 10));
