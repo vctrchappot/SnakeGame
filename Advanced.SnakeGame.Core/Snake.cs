@@ -42,6 +42,11 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
         }
     }
 
+    
+    public bool IsSnakeEating(Position preyPos)
+    {
+        return GetNextHeadPosition() == preyPos;
+    }
     public bool CheckSelfCollision()
     {
         return cells.Skip(1).Contains(cells[0]);
@@ -59,7 +64,7 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
         };
     }
 
-    public Position GetNextHeadPosition()
+    private Position GetNextHeadPosition()
     {
         return direction switch
         {

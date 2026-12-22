@@ -46,11 +46,6 @@ public class Game
         display.DisplayBoard(board);
     }
 
-    private bool IsSnakeEating()
-    {
-        return snake.GetNextHeadPosition() == prey?.Position;
-    }
-
     public void ToggleGameState()
     {
         switch (GameState)
@@ -105,7 +100,7 @@ public class Game
 
         snake.Turn(input.ReadDirection());
 
-        var isEating = IsSnakeEating();
+        var isEating = prey is not null && snake.IsSnakeEating(prey.Position);
 
         if (!isEating)
         {
