@@ -30,13 +30,19 @@ public class Board
         cells[cell.Y, cell.X] = CellType.Empty;
     }
 
-    public bool IsCellOnBorder(Position position)
+    private bool IsCellOnBorder(Position position)
     {
         return position.Y == 0
             || position.Y == Size.Height - 1
             || position.X == 0
             || position.X == Size.Width - 1;
     }
+    
+    public bool CheckBorderCollision(Position headPos)
+    {
+        return IsCellOnBorder(headPos);
+    }
+    
     public Position? GetRandomEmptyPosition()
     {
         var emptyPositions = new List<Position>();

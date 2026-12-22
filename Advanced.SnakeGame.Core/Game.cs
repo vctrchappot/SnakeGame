@@ -67,12 +67,7 @@ public class Game
                 break;
         }
     }
-
-    private bool CheckBorderCollision()
-    {
-        return board.IsCellOnBorder(snake.Head);
-    }
-
+    
     private void PlaceSnakeOnBoard()
     {
         foreach (var position in snake.GetCells())
@@ -110,7 +105,7 @@ public class Game
 
         snake.Move(isEating);
 
-        if (CheckBorderCollision() || snake.CheckSelfCollision())
+        if (board.CheckBorderCollision(snake.Head) || snake.CheckSelfCollision())
         {
             End();
             return;
