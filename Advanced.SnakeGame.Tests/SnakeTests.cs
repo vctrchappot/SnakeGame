@@ -82,4 +82,21 @@ public static class SnakeTests
             Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
         }
     }
+
+    public class Grow
+    {
+        [Fact]
+        public void WhenPreyIsEaten_SnakeLenghtIncreases()
+        {
+            // Arrange
+            var snake = new Snake(new Dimensions(Height: 10, Width: 10));
+            var lengthBefore = snake.Length;
+
+            // Act
+            snake.Move(grow: true);
+
+            // Assert
+            Assert.Equal(lengthBefore + 1, snake.Length);
+        }
+    }
 }

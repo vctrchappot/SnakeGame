@@ -11,6 +11,7 @@ public class Snake(Dimensions size)
 
     public const Direction StartDirection = Direction.Left;
     public Position Head => cells[0];
+    public int Length => cells.Count;
     
     private Direction direction = StartDirection;
 
