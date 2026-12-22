@@ -4,7 +4,7 @@ namespace Advanced.SnakeGame.Tests;
 
 public static class SnakeTests
 {
-    public class Movement
+    public class Move
     {
         [Fact]
         public void Move_WhenDirectionIsUp_HeadMovesOneCellUp()
@@ -15,7 +15,7 @@ public static class SnakeTests
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(false);
+            snake.Move(grow: false);
 
             // Assert
             Assert.Equal(headBefore with { Y = headBefore.Y - 1 }, snake.Head);
@@ -30,7 +30,7 @@ public static class SnakeTests
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(false);
+            snake.Move(grow: false);
 
             // Assert
             Assert.Equal(headBefore with { Y = headBefore.Y + 1 }, snake.Head);
@@ -45,7 +45,7 @@ public static class SnakeTests
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(false);
+            snake.Move(grow: false);
 
             // Assert
             Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
@@ -61,7 +61,7 @@ public static class SnakeTests
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(false);
+            snake.Move(grow: false);
 
             // Assert
             Assert.Equal(headBefore with { X = headBefore.X + 1 }, snake.Head);
@@ -76,7 +76,7 @@ public static class SnakeTests
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(false);
+            snake.Move(grow: false);
 
             // Assert
             Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
