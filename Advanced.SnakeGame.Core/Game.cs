@@ -65,7 +65,6 @@ public class Game
     private void SetUpRound()
     {
         Score = 0;
-        snake.Direction =
         InitializeBoard();
         InitializeSnake();
         SpawnPrey();
