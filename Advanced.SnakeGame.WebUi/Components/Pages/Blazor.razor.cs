@@ -1,13 +1,16 @@
-﻿using Advanced.Snake.Core;
+﻿using Advanced.SnakeGame.Core;
+using Advanced.SnakeGame.Core.Enums;
+using Advanced.SnakeGame.Core.Interfaces;
+using Advanced.SnakeGame.Core.Models;
 using Microsoft.AspNetCore.Components.Web;
 
-namespace Advanced.Snake.WebUi.Components.Pages;
+namespace Advanced.SnakeGame.WebUi.Components.Pages;
 
 public partial class Blazor : IDisplay, IInput
 {
     private Game game = null!;
     private CellType[,]? currentBoard;
-    private Direction currentDirection = Core.Snake.StartDirection;
+    private Direction? currentDirection;
 
     protected override void OnInitialized()
     {
@@ -16,7 +19,8 @@ public partial class Blazor : IDisplay, IInput
 
     private void RestartGame()
     {
-        game = new Game(this, this);
+        currentDirection = null;
+        game.Restart();
     }
 
     public void DisplayBoard(Board board)
@@ -47,7 +51,7 @@ public partial class Blazor : IDisplay, IInput
         return game.Score;
     }
 
-    public Direction ReadDirection()
+    public Direction? ReadDirection()
     {
         return currentDirection;
     }

@@ -1,6 +1,8 @@
-﻿using Advanced.Snake.Core;
+﻿using Advanced.SnakeGame.Core.Enums;
+using Advanced.SnakeGame.Core.Interfaces;
+using Advanced.SnakeGame.Core.Models;
 
-namespace Advanced.Snake;
+namespace Advanced.SnakeGame;
 
 public class ConsoleUi : IDisplay
 {

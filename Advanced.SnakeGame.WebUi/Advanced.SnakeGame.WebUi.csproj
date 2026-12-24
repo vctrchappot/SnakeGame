@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
-    <RootNamespace>Advanced.Snake.WebUi</RootNamespace>
+    <RootNamespace>Advanced.SnakeGame.WebUi</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
@@ -55,6 +55,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Advanced.Snake.Core\Advanced.Snake.Core.csproj" />
+    <ProjectReference Include="..\Advanced.SnakeGame.Core\Advanced.SnakeGame.Core.csproj" />
   </ItemGroup>
 </Project>

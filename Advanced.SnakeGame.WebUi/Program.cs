@@ -1,4 +1,4 @@
-using Advanced.Snake.WebUi.Components;
+using Advanced.SnakeGame.WebUi.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
