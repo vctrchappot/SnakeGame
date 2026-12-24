@@ -19,7 +19,8 @@ public partial class Blazor : IDisplay, IInput
 
     private void RestartGame()
     {
-        game = new Game(this, this);
+        currentDirection = null;
+        game.Restart();
     }
 
     public void DisplayBoard(Board board)

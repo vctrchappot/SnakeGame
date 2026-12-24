@@ -36,7 +36,6 @@ public class Game
     public void Start()
     {
         GameState = State.Running;
-        display.DisplayBoard(board);
         gameTimer.Start();
     }
 
@@ -66,9 +65,12 @@ public class Game
     private void SetUpRound()
     {
         Score = 0;
+        snake.Direction =
         InitializeBoard();
         InitializeSnake();
         SpawnPrey();
+        
+        display.DisplayBoard(board);
     }
 
     private void InitializeBoard()
@@ -150,7 +152,6 @@ public class Game
     private void End()
     {
         gameTimer.Stop();
-        gameTimer.Dispose();
         GameState = State.GameOver;
         display.DisplayGameOver();
     }
