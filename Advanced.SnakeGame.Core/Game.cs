@@ -11,12 +11,11 @@ public class Game
     private const int TickDelayMs = 500;
 
     private readonly Timer gameTimer;
-
     private readonly IInput input;
     private readonly IDisplay display;
 
-    private readonly Snake snake;
-    private readonly Board board;
+    private Snake snake = null!;
+    private Board board = null!;
     private Prey? prey;
 
     public State GameState { get; private set; } = State.Ready;
@@ -26,31 +25,18 @@ public class Game
     {
         this.input = input;
         this.display = display;
-        
-        board = new Board(new Dimensions(15, 15));
-        
-        var midY = board.Size.Height / 2;
-        var midX = board.Size.Width / 2;
-        
-        snake = new Snake( Direction.Left, [
-            new Position(midY, midX - 1),
-            new Position(midY, midX),
-            new Position(midY, midX + 1)
-        ]);
-        
+
         gameTimer = new Timer(TickDelayMs);
         gameTimer.Elapsed += Tick;
         gameTimer.AutoReset = true;
 
-        PlaceSnakeOnBoard();
-        SpawnPrey();
-
-        display.DisplayBoard(board);
+        SetUpRound();
     }
 
     public void Start()
     {
         GameState = State.Running;
+        display.DisplayBoard(board);
         gameTimer.Start();
     }
 
@@ -68,6 +54,40 @@ public class Game
                 gameTimer.Stop();
                 break;
         }
+    }
+
+    public void Restart()
+    {
+        gameTimer.Stop();
+        SetUpRound();
+        Start();
+    }
+
+    private void SetUpRound()
+    {
+        Score = 0;
+        InitializeBoard();
+        InitializeSnake();
+        SpawnPrey();
+    }
+
+    private void InitializeBoard()
+    {
+        board = new Board(new Dimensions(15, 15));
+    }
+
+    private void InitializeSnake()
+    {
+        var midY = board.Size.Height / 2;
+        var midX = board.Size.Width / 2;
+
+        snake = new Snake(Direction.Left, [
+            new Position(midY, midX - 1),
+            new Position(midY, midX),
+            new Position(midY, midX + 1)
+        ]);
+
+        PlaceSnakeOnBoard();
     }
 
     private void Tick(object? sender, ElapsedEventArgs e)
@@ -99,12 +119,8 @@ public class Game
         }
 
         PlaceSnakeOnBoard();
-
         display.DisplayBoard(board);
     }
-
-    private bool HasCollision() =>
-        board.CheckBorderCollision(snake.Head) || snake.CheckSelfCollision();
 
     private void PlaceSnakeOnBoard()
     {
@@ -127,6 +143,9 @@ public class Game
         board.GetBoard()[pos.Y, pos.X] = CellType.Prey;
         prey = new Prey(pos);
     }
+
+    private bool HasCollision() =>
+        board.CheckBorderCollision(snake.Head) || snake.CheckSelfCollision();
 
     private void End()
     {
