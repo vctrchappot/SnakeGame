@@ -98,7 +98,10 @@ public class Game
     {
         if (GameState == State.GameOver) return;
 
-        snake.Turn(input.ReadDirection());
+        if (input.ReadDirection() is { } newDirection)
+        {
+            snake.Turn(newDirection);
+        }
 
         var isEating = prey is not null && snake.IsSnakeEating(prey.Position);
 

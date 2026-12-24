@@ -7,7 +7,7 @@ public partial class Blazor : IDisplay, IInput
 {
     private Game game = null!;
     private CellType[,]? currentBoard;
-    private Direction currentDirection = Core.Snake.StartDirection;
+    private Direction? currentDirection;
 
     protected override void OnInitialized()
     {
@@ -47,7 +47,7 @@ public partial class Blazor : IDisplay, IInput
         return game.Score;
     }
 
-    public Direction ReadDirection()
+    public Direction? ReadDirection()
     {
         return currentDirection;
     }

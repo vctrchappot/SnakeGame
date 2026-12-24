@@ -9,7 +9,7 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
         new(body.Y, tail.X),
     ];
 
-    public const Direction StartDirection = Direction.Left;
+    private const Direction StartDirection = Direction.Left;
     public Position Head => cells[0];
     public int Length => cells.Count;
     

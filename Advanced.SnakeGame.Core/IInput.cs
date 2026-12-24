@@ -2,5 +2,5 @@
 
 public interface IInput
 {
-    Direction ReadDirection();
+    Direction? ReadDirection();
 }

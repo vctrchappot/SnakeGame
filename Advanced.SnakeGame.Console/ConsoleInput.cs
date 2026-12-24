@@ -4,9 +4,9 @@ namespace Advanced.SnakeGame;
 
 public class ConsoleInput : IInput
 {
-    private Direction lastDirection = Core.Snake.StartDirection;
+    private Direction? lastDirection;
     
-    public Direction ReadDirection()
+    public Direction? ReadDirection()
     {
         if (Console.KeyAvailable)
         {
