@@ -1,4 +1,7 @@
 ﻿using Advanced.SnakeGame.Core;
+using Advanced.SnakeGame.Core.Enums;
+using Advanced.SnakeGame.Core.Interfaces;
+using Advanced.SnakeGame.Core.Models;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Advanced.SnakeGame.WebUi.Components.Pages;

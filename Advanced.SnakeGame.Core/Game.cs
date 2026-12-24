@@ -1,4 +1,7 @@
 ﻿using System.Timers;
+using Advanced.SnakeGame.Core.Enums;
+using Advanced.SnakeGame.Core.Interfaces;
+using Advanced.SnakeGame.Core.Models;
 using Timer = System.Timers.Timer;
 
 namespace Advanced.SnakeGame.Core;

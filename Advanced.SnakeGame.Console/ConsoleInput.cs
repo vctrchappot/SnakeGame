@@ -1,4 +1,5 @@
-﻿using Advanced.SnakeGame.Core;
+﻿using Advanced.SnakeGame.Core.Enums;
+using Advanced.SnakeGame.Core.Interfaces;
 
 namespace Advanced.SnakeGame;
 

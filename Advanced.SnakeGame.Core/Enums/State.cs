@@ -1,4 +1,4 @@
-﻿namespace Advanced.SnakeGame.Core;
+﻿namespace Advanced.SnakeGame.Core.Enums;
 
 public enum State
 {

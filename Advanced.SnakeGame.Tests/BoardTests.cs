@@ -1,4 +1,4 @@
-﻿using Advanced.SnakeGame.Core;
+﻿using Advanced.SnakeGame.Core.Models;
 
 namespace Advanced.SnakeGame.Tests;
 

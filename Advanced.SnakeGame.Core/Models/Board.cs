@@ -1,4 +1,6 @@
-﻿namespace Advanced.SnakeGame.Core;
+﻿using Advanced.SnakeGame.Core.Enums;
+
+namespace Advanced.SnakeGame.Core.Models;
 
 public class Board
 {
