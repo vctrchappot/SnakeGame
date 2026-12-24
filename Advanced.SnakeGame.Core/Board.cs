@@ -12,38 +12,16 @@ public class Board
         SetBorder();
     }
 
-    private void SetBorder()
+    public CellType GetCell(Position position)
     {
-        for (var y = 0; y < Size.Height; y++)
-        {
-            for (var x = 0; x < Size.Width; x++)
-            {
-                if (IsCellOnBorder(new Position(y, x)))
-                {
-                    cells[y, x] = CellType.Border;
-                }
-            }
-        }
+        return cells[position.Y, position.X];
     }
 
-    public void CleanCell(Position cell)
+    public CellType[,] GetBoard()
     {
-        cells[cell.Y, cell.X] = CellType.Empty;
+        return cells;
     }
 
-    private bool IsCellOnBorder(Position position)
-    {
-        return position.Y == 0
-            || position.Y == Size.Height - 1
-            || position.X == 0
-            || position.X == Size.Width - 1;
-    }
-    
-    public bool CheckBorderCollision(Position headPos)
-    {
-        return IsCellOnBorder(headPos);
-    }
-    
     public Position? GetRandomEmptyPosition()
     {
         var emptyPositions = new List<Position>();
@@ -62,18 +40,40 @@ public class Board
         return emptyPositions.Count == 0 ? null : emptyPositions[Random.Shared.Next(emptyPositions.Count)];
     }
 
+    public void CleanCell(Position cell)
+    {
+        cells[cell.Y, cell.X] = CellType.Empty;
+    }
+
+    public bool CheckBorderCollision(Position headPos)
+    {
+        return IsCellOnBorder(headPos);
+    }
+
+    private void SetBorder()
+    {
+        for (var y = 0; y < Size.Height; y++)
+        {
+            for (var x = 0; x < Size.Width; x++)
+            {
+                if (IsCellOnBorder(new Position(y, x)))
+                {
+                    cells[y, x] = CellType.Border;
+                }
+            }
+        }
+    }
+
+    private bool IsCellOnBorder(Position position)
+    {
+        return position.Y == 0
+            || position.Y == Size.Height - 1
+            || position.X == 0
+            || position.X == Size.Width - 1;
+    }
+
     private bool IsCellEmpty(Position position)
     {
         return cells[position.Y, position.X] == CellType.Empty;
-    }
-
-    public CellType GetCell(Position position)
-    {
-        return cells[position.Y, position.X];
-    }
-
-    public CellType[,] GetBoard()
-    {
-        return cells;
     }
 }
