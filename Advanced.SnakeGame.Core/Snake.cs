@@ -1,51 +1,59 @@
 ﻿namespace Advanced.SnakeGame.Core;
 
-public class Snake(Dimensions size, Position head, Position body, Position tail)
+public class Snake(Direction startDirection, List<Position> cells)
 {
-    private readonly List<Position> cells =
-    [
-        new(head.Y, head.X),
-        new(body.Y, body.X),
-        new(body.Y, tail.X),
-    ];
-
-    private const Direction StartDirection = Direction.Left;
     public Position Head => cells[0];
     public int Length => cells.Count;
-    
-    private Direction direction = StartDirection;
 
-    public void Move(bool grow = false)
-    {
-        cells.Insert(0, GetNextHeadPosition());
+    public Direction Direction { get; private set; } = startDirection;
+    private bool shouldGrow;
 
-        if (!grow && cells.Count > 1)
-        {
-            cells.RemoveAt(cells.Count - 1);
-        }
-    }
-
-    private bool ValidateTurn(Direction newDirection)
-    {
-        return direction != GetOppositeKeyDirection(newDirection);
-    }
-
-    public void Turn(Direction newDirection)
+    public bool TryTurn(Direction newDirection)
     {
         if (ValidateTurn(newDirection))
         {
-            direction = newDirection;
+            Direction = newDirection;
+            return true;
         }
+
+        return false;
+    }
+
+    public void Grow()
+    {
+        shouldGrow = true;
+    }
+
+    public void Move()
+    {
+        cells.Insert(0, GetNextHeadPosition());
+
+        if (!shouldGrow && cells.Count > 1)
+        {
+            cells.RemoveAt(cells.Count - 1);
+        }
+
+        shouldGrow = false;
+    }
+
+    public bool IsEating(Position preyPos)
+    {
+        return GetNextHeadPosition() == preyPos;
     }
 
     public bool CheckSelfCollision()
     {
         return cells.Skip(1).Contains(cells[0]);
     }
-    
-    public bool IsSnakeEating(Position preyPos)
+
+    public IReadOnlyList<Position> GetCells()
     {
-        return GetNextHeadPosition() == preyPos;
+        return cells;
+    }
+
+    private bool ValidateTurn(Direction newDirection)
+    {
+        return Direction != GetOppositeKeyDirection(newDirection);
     }
 
     private static Direction GetOppositeKeyDirection(Direction inputDirection)
@@ -62,7 +70,7 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
 
     private Position GetNextHeadPosition()
     {
-        return direction switch
+        return Direction switch
         {
             Direction.Right => Head with { X = Head.X + 1 },
             Direction.Left => Head with { X = Head.X - 1 },
@@ -70,10 +78,5 @@ public class Snake(Dimensions size, Position head, Position body, Position tail)
             Direction.Up => Head with { Y = Head.Y - 1 },
             _ => throw new ArgumentOutOfRangeException(),
         };
-    }
-
-    public IReadOnlyList<Position> GetCells()
-    {
-        return cells;
     }
 }

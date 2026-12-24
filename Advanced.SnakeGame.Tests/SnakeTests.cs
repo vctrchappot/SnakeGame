@@ -7,120 +7,146 @@ public static class SnakeTests
     public class Move
     {
         [Fact]
-        public void WhenDirectionIsUp_HeadMovesOneCellUp()
+        public void MovesOneCellUp_WhenDirectionIsUp()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
-            snake.Turn(Direction.Up);
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
+            snake.TryTurn(Direction.Up);
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(grow: false);
+            snake.Move();
 
             // Assert
             Assert.Equal(headBefore with { Y = headBefore.Y - 1 }, snake.Head);
         }
     
         [Fact]
-        public void WhenDirectionIsDown_HeadMovesOneCellDown()
+        public void MovesOneCellDown_WhenDirectionIsDown()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
-            snake.Turn(Direction.Down);
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
+            snake.TryTurn(Direction.Down);
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(grow: false);
+            snake.Move();
 
             // Assert
             Assert.Equal(headBefore with { Y = headBefore.Y + 1 }, snake.Head);
         }
     
         [Fact]
-        public void WhenDirectionIsLeft_HeadMovesOneCellLeft()
+        public void MovesOneCellLeft_WhenDirectionIsLeft()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
-            snake.Turn(Direction.Left);
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(grow: false);
+            snake.Move();
 
             // Assert
             Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
         }
     
         [Fact]
-        public void WhenDirectionIsRight_HeadMovesOneCellRight()
+        public void MovesOneCellRight_WhenDirectionIsRight()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
-            snake.Turn(Direction.Up);
-            snake.Turn(Direction.Right);
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
+            snake.TryTurn(Direction.Up);
+            snake.TryTurn(Direction.Right);
             var headBefore = snake.Head;
 
             // Act
-            snake.Move(grow: false);
+            snake.Move();
 
             // Assert
             Assert.Equal(headBefore with { X = headBefore.X + 1 }, snake.Head);
         }
-        
+    }
+
+    public class Turn
+    {
         [Fact]
-        public void WhenDirectionIsInvalid_HeadDoesNotMoveRight()
+        public void DoesNotTurnRight_WhenDirectionIsInvalid()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
-            snake.Turn(Direction.Right);
-            var headBefore = snake.Head;
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
 
             // Act
-            snake.Move(grow: false);
+            var hasTurned = snake.TryTurn(Direction.Right);
 
             // Assert
-            Assert.Equal(headBefore with { X = headBefore.X - 1 }, snake.Head);
+            Assert.False(hasTurned);
+        }
+        
+        [Fact]
+        public void DoesNotTurnLeft_WhenDirectionIsInvalid()
+        {
+            // Arrange
+            var snake = new Snake(Direction.Right, [new Position(5, 5)]);
+
+            // Act
+            var hasTurned = snake.TryTurn(Direction.Left);
+
+            // Assert
+            Assert.False(hasTurned);
+        }
+        
+        [Fact]
+        public void DoesNotTurnUp_WhenDirectionIsInvalid()
+        {
+            // Arrange
+            var snake = new Snake(Direction.Down, [new Position(5, 5)]);
+
+            // Act
+            var hasTurned = snake.TryTurn(Direction.Up);
+
+            // Assert
+            Assert.False(hasTurned);
+        }
+        
+        [Fact]
+        public void DoesNotTurnDown_WhenDirectionIsInvalid()
+        {
+            // Arrange
+            var snake = new Snake(Direction.Up, [new Position(5, 5)]);
+
+            // Act
+            var hasTurned = snake.TryTurn(Direction.Down);
+
+            // Assert
+            Assert.False(hasTurned);
         }
     }
 
     public class Grow
     {
         [Fact]
-        public void WhenPreyIsEaten_SnakeLenghtIncreases()
+        public void SnakeLengthIncreases_WhenPreyIsEaten()
         {
             // Arrange
-            var snake = Default.GetDefaultSnake(null);
+            var snake = new Snake(Direction.Left, [new Position(5, 5)]);
             var lengthBefore = snake.Length;
 
             // Act
-            snake.Move(grow: true);
+            snake.Grow();
+            snake.Move();
 
             // Assert
             Assert.Equal(lengthBefore + 1, snake.Length);
         }
     }
 
-    public class Collision
+    public class CheckSelfCollision
     {
         [Fact]
-        public void WhenPositionHitsBorder_ReturnsTrue()
+        public void ReturnsTrue_WhenSnakeCollidesWithSelf()
         {
             // Arrange
-            var board = new Board(new Dimensions(Height: 1, Width: 1));
-            var position = new Position(0, 0);
-
-            // Act
-            var hasCollided = board.CheckBorderCollision(position);
-
-            // Assert
-            Assert.True(hasCollided);
-        }
-        
-        [Fact]
-        public void WhenSnakeCollidesWithSelf_ReturnsTrue()
-        {
-            // Arrange
-            var snake = Default.GetDefaultSnake(new Position(5, 5));
+            var snake = new Snake(Direction.Left, [new Position(5, 5), new Position(5, 5),]);
 
             // Act
             var hasCollided = snake.CheckSelfCollision();
@@ -128,18 +154,18 @@ public static class SnakeTests
             // Assert
             Assert.True(hasCollided);
         }
-    }
-
-    private class Default
-    {
-        public static Snake GetDefaultSnake(Position? headPos)
+        
+        [Fact]
+        public void ReturnsFalse_WhenSnakeDoesNotCollidesWithSelf()
         {
-            return new Snake(
-                new Dimensions(10, 10),
-                headPos ?? new Position(5, 5 - 1),
-                new Position(5, 5),
-                new Position(5, 5 + 1)
-            );
+            // Arrange
+            var snake = new Snake(Direction.Left, [new Position(5, 5), new Position(5, 4),]);
+
+            // Act
+            var hasCollided = snake.CheckSelfCollision();
+
+            // Assert
+            Assert.False(hasCollided);
         }
     }
 }
